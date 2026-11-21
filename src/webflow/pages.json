@@ -1,0 +1,161 @@
+{
+  "/404": {
+    "file": "404.html",
+    "title": "Not Found",
+    "description": "",
+    "pageId": "60e374882239cd6fff7bc68d",
+    "chromeless": true
+  },
+  "/are-you-a-candidate": {
+    "file": "are-you-a-candidate.html",
+    "title": "Are You a Candidate?",
+    "description": "We Provide Exceptional Pain Care Services in Overland Park. Call or Visit Us Today!",
+    "pageId": "60ea312d05769d82d1ee5a28"
+  },
+  "/autors/dr-michael-riley-dc": {
+    "file": "autors__dr-michael-riley-dc.html",
+    "title": "Renuva Chiropractic",
+    "description": "",
+    "pageId": "60f8c7d978f461283960fe32",
+    "noNav": true
+  },
+  "/blog-posts/have-chronic-pain-dont-lose-hope": {
+    "file": "blog-posts__have-chronic-pain-dont-lose-hope.html",
+    "title": "Renuva Chiropractic",
+    "description": "",
+    "pageId": "60dd381222f535b583ffa76e"
+  },
+  "/blog-posts/how-you-can-treat-your-pain-without-medication-or-surgery": {
+    "file": "blog-posts__how-you-can-treat-your-pain-without-medication-or-surgery.html",
+    "title": "Renuva Chiropractic",
+    "description": "",
+    "pageId": "60dd381222f535b583ffa76e"
+  },
+  "/blog-posts/still-suffering-from-back-pain": {
+    "file": "blog-posts__still-suffering-from-back-pain.html",
+    "title": "Renuva Chiropractic",
+    "description": "",
+    "pageId": "60dd381222f535b583ffa76e"
+  },
+  "/blog": {
+    "file": "blog.html",
+    "title": "Check Out Our Blog I Renuva Back And Pain Centers",
+    "description": "Stay Updated With The Latest News And Information In Pain Relief In Overland Park, KS. We Make Sure You're In The Know With Relevant And Informative Articles!",
+    "pageId": "60dd381222f535a07affa768"
+  },
+  "/clinic-tour": {
+    "file": "clinic-tour.html",
+    "title": "Take A Tour Of Our Office I Renuva Back And Pain Centers",
+    "description": "We Love Our Patients & Our Practice! Take A Look At The Inside Of Our Office So You Can Fall In Love To!",
+    "pageId": "60dd381222f535d7d7ffa76a"
+  },
+  "/contact-us": {
+    "file": "contact-us.html",
+    "title": "Contact Us I Renuva Back And Pain Centers",
+    "description": "We Provide Exceptional Pain Care Services in Overland Park, KS. Call or Visit Us Today!",
+    "pageId": "60dd381222f5356f48ffa76c"
+  },
+  "/covid-19-notice": {
+    "file": "covid-19-notice.html",
+    "title": "Covid-19 I A Message From Our Medical Director",
+    "description": "We Offer Affordable Pain Relief Promotions In Overland Park, KS Which Can Be Essential To Your Paint Management. Call And Make An Appointment Today!",
+    "pageId": "60dd381222f5353df0ffa76d"
+  },
+  "/pain-from-auto-accident-injuries": {
+    "file": "pain-from-auto-accident-injuries.html",
+    "title": "Pain From Auto Accident Injuries",
+    "description": "We Provide Exceptional Pain Care Services in Overland Park. Call or Visit Us Today!",
+    "pageId": "60eb0d39e3e2aa6bd274a12c"
+  },
+  "/patient-testimonials": {
+    "file": "patient-testimonials.html",
+    "title": "Patient Testimonials I Renuva Back & Pain Centers",
+    "description": "See Why Our Patients Aren't Just Happy But Referring Their Friends For Back, Neck, And Knee Pain Treatment in Overland Park, KS",
+    "pageId": "60dd381222f535dc07ffa794"
+  },
+  "/payment-plans": {
+    "file": "payment-plans.html",
+    "title": "Payment Plans",
+    "description": "We Provide Exceptional Pain Care Services in Overland Park. Call or Visit Us Today!",
+    "pageId": "6a4fcf5ddcbb20d27ed577ae"
+  },
+  "/research": {
+    "file": "research.html",
+    "title": "Research I Renuva Back & Pain Centers",
+    "description": "We Provide Exceptional Pain Care Services in Overland Park. Call or Visit Us Today!",
+    "pageId": "60eafacc2556d9ea31b62c33"
+  },
+  "/services": {
+    "file": "services.html",
+    "title": "Our Services I Renuva Back And Pain Centers",
+    "description": "We Provide Exceptional Pain Care Services in Overland Park. Call or Visit Us Today!",
+    "pageId": "60dd381222f535532effa7ee"
+  },
+  "/services/back-pain-treatment-in-overland-park": {
+    "file": "services__back-pain-treatment-in-overland-park.html",
+    "title": "Affordable Treatment For Back Pain In Overland Park",
+    "description": "We Offer Affordable Treatment of Back Pain In Overland Park, KS  Which Can Be Essential to Your Quality Of Life. Call and Make an Appointment Today!",
+    "pageId": "60e1c7c7365ff28144046e30"
+  },
+  "/services/knee-pain-treatment-in-overland-park": {
+    "file": "services__knee-pain-treatment-in-overland-park.html",
+    "title": "Affordable Treatment For Knee Pain In Overland Park",
+    "description": "We Offer Affordable Treatment of Knee Pain In Overland Park, KS  Which Can Be Essential to Your Quality Of Life. Call and Make an Appointment Today!",
+    "pageId": "60dd381222f53529f9ffa7c7"
+  },
+  "/services/neuropathy-in-overland-park": {
+    "file": "services__neuropathy-in-overland-park.html",
+    "title": "Affordable Neuropathy Treatment In Overland Park",
+    "description": "We Offer Affordable Neuropathy Treatment In Overland Park, KS  Which Can Be Essential to Your Quality Of Life. Call and Make an Appointment Today!",
+    "pageId": "60dd381222f535f701ffa79d"
+  },
+  "/services/sciatica-pain-relief-in-overland-park": {
+    "file": "services__sciatica-pain-relief-in-overland-park.html",
+    "title": "Affordable Treatment For Sciatic Pain In Overland Park",
+    "description": "We Offer Affordable Treatment of Sciatic Pain In Overland Park, KS  Which Can Be Essential to Your Quality Of Life. Call and Make an Appointment Today!",
+    "pageId": "60e1c35ad03c587a67edf63d"
+  },
+  "/services/shoulder-pain-in-overland-park": {
+    "file": "services__shoulder-pain-in-overland-park.html",
+    "title": "Affordable Treatment For Shoulder Pain In Overland Park",
+    "description": "We Offer Affordable Treatment of Shoulder Pain In Overland Park, KS  Which Can Be Essential to Your Quality Of Life. Call and Make an Appointment Today!",
+    "pageId": "60dd381222f535339bffa7b6"
+  },
+  "/services/spinal-stenosis-treatment-in-overland-park": {
+    "file": "services__spinal-stenosis-treatment-in-overland-park.html",
+    "title": "Affordable Spinal Stenosis Treatment In Overland Park",
+    "description": "We Offer Affordable  Spinal Stenosis Treatment In Overland Park, KS  Which Can Be Essential to Your Quality Of Life. Call and Make an Appointment Today!",
+    "pageId": "60e1408a39a1de98fed70063"
+  },
+  "/thank-you": {
+    "file": "thank-you.html",
+    "title": "Thank You I Renuva Back & Pain Centers",
+    "description": "We Are Highly-Rated & Experienced Doctors That Can Help With Your Pain! Our Staff Treats You Like One of Their Own. Call Us Today & Schedule Your Appointment.",
+    "pageId": "60e0a4220b9d7103cb49880f",
+    "chromeless": true
+  },
+  "/treatments": {
+    "file": "treatments.html",
+    "title": "Treatments",
+    "description": "We Provide Exceptional Pain Care Services in Overland Park. Call or Visit Us Today!",
+    "pageId": "60ea2752ca39c14d693d8cb2"
+  },
+  "/why-other-treatments-fail-treat-the-source": {
+    "file": "why-other-treatments-fail-treat-the-source.html",
+    "title": "Why Other Treatments Fail Treat The Source",
+    "description": "We Provide Exceptional Pain Care Services in Overland Park. Call or Visit Us Today!",
+    "pageId": "60ea346323fc87772e0d7325"
+  },
+  "/why-renuva": {
+    "file": "why-renuva.html",
+    "title": "Why Renuva? I Learn Why People Choose Us",
+    "description": "We Provide Exceptional Pain Care Services in Overland Park. Call or Visit Us Today!",
+    "pageId": "60ea32ece3e2aa7872717492"
+  },
+  "/": {
+    "file": "index.html",
+    "title": "Affordable Pain Relief In Overland Park, KS",
+    "description": "Did You Search for \"Pain Relief Near Me\"? We've Got You Covered. Renuva Back And Pain Centers Has Quality Back Pain Relief in Overland Park. Call Us Today!",
+    "pageId": "60dd381222f5355623ffa744"
+  }
+}

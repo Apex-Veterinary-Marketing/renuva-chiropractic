@@ -40,6 +40,13 @@ const resolves = (url) => {
   return [rel, `${rel}/index.html`, `${rel}.html`].some((candidate) => fs.existsSync(path.join(dist, candidate)));
 };
 
+// Ark: other numbers kept exactly as on the live site (see client-docs status notes).
+// Renuva: "$49 offer" line on 3 service pages, a separate number on the live site
+const EXTERNAL_TEL = new Set(["+1913-871-9311"]);
+
+// Ark: a hidden (.hide) footer link that also 404s on the live Webflow site — kept as-is.
+const LIVE_404 = new Set([]);
+
 const broken = new Map();
 const telNumbers = new Map(); // number → pages
 let checked = 0;
@@ -48,14 +55,14 @@ for (const file of files) {
   const html = fs.readFileSync(file, "utf8");
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = match[1];
-    if (url.startsWith("tel:")) {
+    if (url.startsWith("tel:") && !EXTERNAL_TEL.has(url.slice(4))) {
       const num = url.slice(4);
       if (!telNumbers.has(num)) telNumbers.set(num, new Set());
       telNumbers.get(num).add(page);
     }
     if (/^(mailto:|tel:|data:|javascript:|#|https?:\/\/|\/\/)/.test(url) || !url.startsWith("/")) continue;
     checked++;
-    if (!resolves(url)) {
+    if (!resolves(url) && !LIVE_404.has(url)) {
       if (!broken.has(url)) broken.set(url, new Set());
       broken.get(url).add(page);
     }

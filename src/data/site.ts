@@ -20,6 +20,8 @@ export interface SiteInfo {
   // src/lib/utils/phone.ts, never by hand (check:links enforces one number).
   phoneNumber?: string;
   callTrackingNumber?: string; // e.g. "+18635914728" — dialed, never displayed
+  // Wrong numbers in ported markup whose link text shows the practice line; rewritten to the tracking number.
+  ownNumberAliases?: string[];
   email?: string;
   address?: string; // street line — see showStreetAddress
   addressLine2?: string; // "City, ST 00000"
@@ -80,32 +82,34 @@ export interface SiteInfo {
 // so components/pages have something real to render while the skeleton is
 // being built and reviewed.
 export const siteInfo: SiteInfo = {
-  practiceName: "[Practice Name]",
-  phoneNumber: "(000) 000-0000",
-  email: "hello@example.com",
-  address: "123 Main St",
-  addressLine2: "[City, ST 00000]",
-  bookingUrl: "/appointment-request",
-  bookingLabel: "Book Now",
-  cityState: "[City, ST]",
-  hours: "<p>Mon&ndash;Fri: 8am&ndash;6pm<br>Sat: 9am&ndash;1pm<br>Sun: Closed</p>",
-  // Exactly 160 characters — replace during client intake with real copy.
-  footerAbout:
-    "[Practice Name] provides compassionate, high-quality veterinary care for dogs, cats, and other companion animals throughout [City, ST] and the surrounding area.",
-  // Example values — replace during client intake. Kept non-empty (same
-  // reasoning as the other placeholder fields above) so ReputationWidget's
-  // "leave a public review" stage actually has links to render instead of
-  // silently filtering all three out.
-  googleReviewsLink: "https://g.page/r/example/review",
-  facebookReviewsLink: "https://www.facebook.com/example/reviews",
-  yelpReviewLink: "https://www.yelp.com/biz/example",
-  googleRating: 4.8, // example value — matches the real V2 export's placeholder rating
-  googleReviewCount: 120, // example value only, not sourced from anywhere real
-  url: "https://example.com", // REPLACE with the real domain before launch — see the field comment above
-  // Placeholder mark + wordmark (scripts/generate-logo-placeholders.mjs) —
-  // proves Header's crossfade renders end-to-end. REPLACE both with the
-  // client's real logo files before launch (same public/ paths, or update
-  // these to point at new ones).
-  logoWhite: "/logo-white.svg",
-  logoColor: "/logo-color.svg",
+  // From the live Webflow site (www.renuvacenters.com) — footer and contact page.
+  practiceName: "Renuva Back & Pain Centers",
+  phoneNumber: "(913) 416-1899", // live tel: links dial this number directly (CallRail swap.js swaps it per visitor)
+  // The navbar's mobile "Call us" button links tel:(407)862-6892 (a Florida number, template leftover); dial the practice instead.
+  ownNumberAliases: ["+14078626892"],
+  address: "4400 College Blvd., #100",
+  addressLine2: "Overland Park, KS 66211",
+  addressLocality: "Overland Park",
+  addressRegion: "KS",
+  postalCode: "66211",
+  addressLink: "https://goo.gl/maps/QpjUwu179QTtSSP16",
+  mobileVet: false,
+  showStreetAddress: true,
+  serviceAreaOfCoverage: "Overland Park",
+  bookingUrl: "/contact-us",
+  bookingLabel: "Contact Us",
+  cityState: "Overland Park, KS",
+  businessSchemaType: ["LocalBusiness", "MedicalBusiness"],
+  businessDescription: "Renuva Back & Pain Centers offers non-surgical pain relief in Overland Park, Kansas.",
+  hours: "<p>MON -FRI: 8:00 - 5:00*<br>FRI - SUN: Closed<br>*Closed 12:00 noon to 1:00 pm</p>",
+  openingHoursSpecification: [
+    { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" },
+  ],
+  mapEmbedLink: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12415.176664787763!2d-94.6363989!3d38.9286819!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x5799afd2895565b5!2sRenuva%20Back%20and%20Pain%20Centers!5e0!3m2!1sen!2sgt!4v1623528862174!5m2!1sen!2sgt",
+  googleReviewsLink: "https://search.google.com/local/writereview?placeid=ChIJx2W4RyrqwIcRtWVVidKvmVc",
+  facebookReviewsLink: "https://www.facebook.com/RenuvaOverlandPark/reviews/?ref=page_internal",
+  footerAbout: "Renuva Back & Pain Centers offers non-surgical pain relief in Overland Park, Kansas.",
+  googleWidgetId: "ChIJx2W4RyrqwIcRtWVVidKvmVc",
+  url: "https://www.renuvacenters.com",
+  logoColor: "/images/site/60c5153bdb5df64f76e13f89_renuva-logo.png",
 };

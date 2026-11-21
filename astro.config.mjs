@@ -63,4 +63,8 @@ export default defineConfig({
   // sitemap() lists every route; singleSitemap turns that into /sitemap.xml,
   // which robots.txt (src/pages/robots.txt.ts) points to.
   integrations: [sitemap(), singleSitemap],
+  // Every Webflow URL is kept as-is. These send the Skeleton template default routes that the live site
+  // does not have (never public here, but common guesses) to their live counterparts.
+  redirects: {},
+
 });
