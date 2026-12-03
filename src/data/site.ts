@@ -87,6 +87,7 @@ export const siteInfo: SiteInfo = {
   phoneNumber: "(913) 416-1899", // live tel: links dial this number directly (CallRail swap.js swaps it per visitor)
   // The navbar's mobile "Call us" button links tel:(407)862-6892 (a Florida number, template leftover); dial the practice instead.
   ownNumberAliases: ["+14078626892"],
+  email: "info@renuvacenters.com",
   address: "4400 College Blvd., #100",
   addressLine2: "Overland Park, KS 66211",
   addressLocality: "Overland Park",

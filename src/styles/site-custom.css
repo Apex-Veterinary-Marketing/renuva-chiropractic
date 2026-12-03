@@ -35,3 +35,50 @@ html {
   .page-rt ul li:nth-child(odd)::before {
       content: url('/images/site/60dd4d0c608819d441e58413_check-mark.svg');
   }
+
+/* Cherry "Pay over time" button (QA checklist, deviation from live): hidden while the How'd We Do popup,
+   a contact modal, a lightbox or the mobile menu is open, so it never sits on top of them. */
+body:has(.rm-wrapper[style*="display: flex"]) [class*="floatingEstimator-floatingContainer"],
+body:has(.modal-wrapper[style*="display: flex"]) [class*="floatingEstimator-floatingContainer"],
+body:has(.w-lightbox-backdrop) [class*="floatingEstimator-floatingContainer"],
+body:has(.w-nav-button.w--open) [class*="floatingEstimator-floatingContainer"] { display: none !important; }
+
+/* No overlapping elements (QA 2026-12-02, deviation from live): the UserWay button sits exactly on the
+   close X of the How'd We Do popup on phones and of the lightbox, so taps hit UserWay instead of closing.
+   Hide it while one of them is open. */
+body:has(.rm-wrapper[style*="display: flex"]) .userway_buttons_wrapper,
+body:has(.modal-wrapper[style*="display: flex"]) .userway_buttons_wrapper,
+body:has(.w-lightbox-backdrop) .userway_buttons_wrapper { display: none !important; }
+
+/* How'd We Do popup never taller than the screen (QA checklist, as on Bradley Hills): after Dislike the
+   form made the modal taller than short screens, so its top (close X + pet image) went off-screen and it
+   couldn't be closed. The modal is capped in vh and its content scrolls. */
+.rm-wrapper .rm-modal-wrapper {
+  min-height: min(400px, calc(100vh - 14em));
+  max-height: calc(100vh - 14em);
+  max-height: calc(100dvh - 14em);
+  align-items: flex-start;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.rm-wrapper .rm-modal-wrapper > .rm-content { margin-top: auto; margin-bottom: auto; }
+@media screen and (max-width: 479px) {
+  .rm-wrapper .rm-modal-wrapper {
+    min-height: 0;
+    max-height: min(80vh, calc(100vh - 8em));
+    max-height: min(80dvh, calc(100dvh - 8em));
+  }
+}
+
+/* UserWay position (Jenifer 2026-12-03, same as the other sites): bottom-left, before the Google reviews pill
+   (left 90px). The live footer embed targets UserWay's old `.uai` markup, so on live (and before this) the button
+   sat in UserWay's default top-right corner. Same values as that embed, on the current markup. */
+body .uwy.userway_p1 .userway_buttons_wrapper { top: auto !important; right: auto !important; left: 68px !important; bottom: 20px !important; } /* the wrapper sits left of its "left" → button 24–68px */
+/* phones (callbar ≤767px): UserWay INSIDE the callbar, in its empty 5th slot right after "Our Services"
+   (Jenifer 2026-12-03; slot = last 18% of the bar, centered); Cherry above the bar on the right (bar 86px tall) */
+@media screen and (max-width: 767px) {
+  body .uwy.userway_p1 .userway_buttons_wrapper { left: calc(91vw + 22px) !important; bottom: 21px !important; }
+  [class*="floatingEstimator-floatingContainer"] { bottom: 98px !important; }
+}

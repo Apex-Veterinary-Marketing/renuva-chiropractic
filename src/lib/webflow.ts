@@ -51,7 +51,7 @@ export function prepare(html: string, site: SiteInfo, pathname: string): string 
 }
 
 export const navbarHtml = navbarRaw;
-// Renuva's footer embeds (UserWay, countdown clock, Cherry widget) run via BaseLayout's script re-runner.
+// Renuva's footer embeds (UserWay, countdown clock, Cherry widget) run at parse (static HTML).
 export const footerHtml = footerRaw;
 
 // Webflow serves split CSS: shared framework file + one optimized file per page (src/styles/wf-pages).

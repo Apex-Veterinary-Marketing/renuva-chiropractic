@@ -177,27 +177,9 @@ const graph = normalizeIds(
       <slot />
     </main>
     {!chromeless && !noFooter && <Fragment set:html={footer} />}
-    <!-- Page + footer embeds arrive through set:html, whose <script>s never run. Re-create them in document
-         order (external scripts awaited, so e.g. /research's jQuery -> waypoints -> counterUp keep their order). -->
-    <script is:inline>
-      (async function () {
-        var list = document.querySelectorAll("#main-content script:not([type='application/json']):not([type='application/ld+json']), body > .footer script");
-        for (var k = 0; k < list.length; k++) {
-          var old = list[k], s = document.createElement("script");
-          for (var i = 0; i < old.attributes.length; i++) s.setAttribute(old.attributes[i].name, old.attributes[i].value);
-          if (old.src) {
-            if (s.getAttribute("src").indexOf("//") === 0) s.src = "https:" + s.getAttribute("src");
-            s.async = false;
-            var done = new Promise(function (r) { s.onload = s.onerror = r; });
-            old.parentNode.replaceChild(s, old);
-            await done;
-          } else {
-            s.textContent = old.textContent;
-            try { old.parentNode.replaceChild(s, old); } catch (e) { console.error(e); }
-          }
-        }
-      })();
-    </script>
+    <!-- Page + footer embeds are part of the static HTML, so their <script>s already run while the page
+         parses, in document order (/research: jQuery -> waypoints -> counterUp). Never re-run them: a second
+         run double-loads Cherry (LoaderObject error, offset lost -> button over the callbar), UserWay, etc. -->
     <Interactions />
 
     <style is:global>
