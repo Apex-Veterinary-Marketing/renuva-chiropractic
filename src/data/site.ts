@@ -15,6 +15,8 @@
 
 export interface SiteInfo {
   practiceName: string;
+  // Fallback meta description for pages that have none of their own (else a generic clinic line).
+  defaultDescription?: string;
   // The number SHOWN everywhere. Every tel: link dials callTrackingNumber when
   // set, else this — always build links with phoneHref() from
   // src/lib/utils/phone.ts, never by hand (check:links enforces one number).
@@ -84,6 +86,9 @@ export interface SiteInfo {
 export const siteInfo: SiteInfo = {
   // From the live Webflow site (www.renuvacenters.com) — footer and contact page.
   practiceName: "Renuva Back & Pain Centers",
+  // QA 2026-12-07: the generic fallback said "compassionate veterinary care"; same copy as the home page description.
+  defaultDescription:
+    'Did You Search for "Pain Relief Near Me"? We\'ve Got You Covered. Renuva Back And Pain Centers Has Quality Back Pain Relief in Overland Park. Call Us Today!',
   phoneNumber: "(913) 416-1899", // live tel: links dial this number directly (CallRail swap.js swaps it per visitor)
   // The navbar's mobile "Call us" button links tel:(407)862-6892 (a Florida number, template leftover); dial the practice instead.
   ownNumberAliases: ["+14078626892"],

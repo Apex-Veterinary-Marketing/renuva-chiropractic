@@ -1,0 +1,38 @@
+# Permanent (301) redirects, served by Cloudflare Workers static assets before any page.
+# Generated 2026-12-07 from the Webflow site's 301 redirects (Site settings > Publishing) and the
+# Astro `redirects` in astro.config.mjs (which on their own only build meta-refresh pages).
+# Each old path is listed with and without the trailing slash.
+/locations / 301
+/locations/ / 301
+/neck-pain / 301
+/neck-pain/ / 301
+/conditions / 301
+/conditions/ / 301
+/upper-lower-back-pain /services/back-pain-treatment-in-overland-park/ 301
+/upper-lower-back-pain/ /services/back-pain-treatment-in-overland-park/ 301
+/neuropathy /services/neuropathy-in-overland-park/ 301
+/neuropathy/ /services/neuropathy-in-overland-park/ 301
+/spinal-stenosis /services/spinal-stenosis-treatment-in-overland-park/ 301
+/spinal-stenosis/ /services/spinal-stenosis-treatment-in-overland-park/ 301
+/knee-pain /services/knee-pain-treatment-in-overland-park/ 301
+/knee-pain/ /services/knee-pain-treatment-in-overland-park/ 301
+/failed-back-syndrome / 301
+/failed-back-syndrome/ / 301
+/arthritis / 301
+/arthritis/ / 301
+/facet-syndrome / 301
+/facet-syndrome/ / 301
+/our-staff /clinic-tour/ 301
+/our-staff/ /clinic-tour/ 301
+/herniated-or-bulging-disc / 301
+/herniated-or-bulging-disc/ / 301
+/headaches-migraines / 301
+/headaches-migraines/ / 301
+/faqs / 301
+/faqs/ / 301
+/patient-reviews /patient-testimonials/ 301
+/patient-reviews/ /patient-testimonials/ 301
+/book-now /contact-us/ 301
+/book-now/ /contact-us/ 301
+/sciatica-leg-pain /services/sciatica-pain-relief-in-overland-park/ 301
+/sciatica-leg-pain/ /services/sciatica-pain-relief-in-overland-park/ 301
