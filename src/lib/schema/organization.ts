@@ -15,7 +15,7 @@
 // matches the node's own @id exactly (the homepage keeps its root slash).
 import { getSiteInfo } from "../data/site";
 import { getAllSocialLinks } from "../data/socialLinks";
-import { BLOG_BASE } from "../data/blog";
+import { BLOG_BASE, BLOG_LISTING } from "../data/blog";
 
 /** @ids that name site-wide entities; every other "#name" is page-scoped. */
 export const SITE_ENTITY_IDS = ["#website", "#business"];
@@ -86,8 +86,8 @@ export async function getSiteSchemaNodes(origin: URL): Promise<Record<string, an
 const SEGMENTS: Record<string, { name: string; href?: string }> = {
   services: { name: "Services" },
   "services-categories": { name: "Services", href: "/services" },
-  [BLOG_BASE.slice(1)]: { name: "Blog" },
-  "blog-categories": { name: "Blog", href: BLOG_BASE },
+  [BLOG_BASE.slice(1)]: { name: "Blog", href: BLOG_LISTING },
+  "blog-categories": { name: "Blog", href: BLOG_LISTING },
   doctors: { name: "Meet the Team", href: "/meet-the-team" },
   staff: { name: "Meet the Team", href: "/meet-the-team" },
 };

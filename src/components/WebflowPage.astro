@@ -3,10 +3,15 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getWebflowPage, prepare } from "../lib/webflow";
 import { getSiteInfo } from "../lib/data/site";
+import { BLOG_LISTING } from "../lib/data/blog";
+import { withPublishedListing } from "../lib/replica-blog";
 
 interface Props { route: string; noindex?: boolean }
 const { route, noindex } = Astro.props;
-const { meta, html } = getWebflowPage(route);
+const page = getWebflowPage(route);
+// The /blog listing shows posts published from issues too (lib/replica-blog.ts).
+const meta = page.meta;
+const html = route === BLOG_LISTING ? await withPublishedListing(page.html) : page.html;
 const site = await getSiteInfo();
 ---
 

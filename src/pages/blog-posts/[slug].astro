@@ -1,0 +1,35 @@
+---
+// Posts published from GitHub issues (src/content/blog/<slug>.md) at
+// /blog-posts/<slug>, as on the live site, in the ported post page's markup —
+// see src/lib/replica-blog.ts. The ported posts keep their own pages
+// ([...wf].astro): a published post with one of their slugs fails the build.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getSiteInfo } from "../../lib/data/site";
+import { BLOG_BASE } from "../../lib/data/blog";
+import { getWebflowPage, prepare, staticWebflowRoutes } from "../../lib/webflow";
+import { blogPostHtml, publishedPosts, TEMPLATE_ROUTE } from "../../lib/replica-blog";
+
+export async function getStaticPaths() {
+  const ported = new Set(staticWebflowRoutes());
+  const posts = await publishedPosts();
+  const taken = posts.map(({ post }) => `${BLOG_BASE}/${post.id}`).filter((r) => ported.has(r));
+  if (taken.length) throw new Error(`A ported blog page already uses ${taken.join(", ")}: publish the post under a different slug.`);
+  return posts.map((p) => ({ params: { slug: p.post.id }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const { meta } = getWebflowPage(TEMPLATE_ROUTE);
+const site = await getSiteInfo();
+const html = blogPostHtml(p);
+---
+
+<BaseLayout
+  title={p.post.data.titleTag || p.post.data.name}
+  titleTemplate="full"
+  description={p.post.data.metaDescription || p.post.data.postSummary}
+  wfPageId={meta.pageId}
+  headStyles={meta.headStyles}
+  pageCss={meta.pageCss}
+>
+  <Fragment set:html={prepare(html, site, Astro.url.pathname)} />
+</BaseLayout>
