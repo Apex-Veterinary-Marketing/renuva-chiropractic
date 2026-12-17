@@ -116,6 +116,6 @@ export const siteInfo: SiteInfo = {
   facebookReviewsLink: "https://www.facebook.com/RenuvaOverlandPark/reviews/?ref=page_internal",
   footerAbout: "Renuva Back & Pain Centers offers non-surgical pain relief in Overland Park, Kansas.",
   googleWidgetId: "ChIJx2W4RyrqwIcRtWVVidKvmVc",
-  url: "https://www.renuvacenters.com",
+  url: "https://renuvacenters.com",
   logoColor: "/images/site/60c5153bdb5df64f76e13f89_renuva-logo.png",
 };
