@@ -82,3 +82,28 @@ body .uwy.userway_p1 .userway_buttons_wrapper { top: auto !important; right: aut
   body .uwy.userway_p1 .userway_buttons_wrapper { left: calc(91vw + 22px) !important; bottom: 21px !important; }
   [class*="floatingEstimator-floatingContainer"] { bottom: 98px !important; }
 }
+
+/* Gravity Forms spacing (HubSpot ticket 2026-12-21, deviation from live): the GF page inside the iframe has no
+   margins, so fields touched the edges of the white box, and reCAPTCHA (fixed 304px) was cut off on phones.
+   The iframe content is cross-origin → the space goes around it; phones keep at least 304px for the iframe. */
+.contact-form-block .w-iframe { box-sizing: border-box; background: var(--wf-v-white); border-radius: 1em; padding: 1.5em; }
+.contact-form-block .w-iframe iframe,
+.form-block .w-iframe iframe { display: block; }
+/* contact modals one/two */
+.contact-modal-box .form-block { box-sizing: border-box; max-height: calc(100vh - 8em); max-height: calc(100dvh - 8em); padding: 2em; overflow: hidden auto; border-radius: 1em; } /* capped: on laptops the close X was off-screen */
+.modal-wrapper .contact-modal-box { min-height: min(550px, calc(100vh - 8em)); }
+.form-block .contact-heading { margin-bottom: .75em; text-align: center; }
+/* /autors page: the same block sits in the page → a normal card, no scroll box inside the page */
+main > .form-block { box-sizing: border-box; width: 90%; max-width: 550px; max-height: none; margin-top: 2em; margin-bottom: 2em; padding: 2em; overflow: visible; background: var(--wf-v-white); border-radius: 1em; }
+@media screen and (max-width: 479px) {
+  .contact-form-wrapper:has(.gfiframe) { padding-left: 6px; padding-right: 6px; }
+  .contact-form-block .w-iframe { padding: 1.25em 11px; }
+  .modal-wrapper .modal-content-wrapper { width: 94%; }
+  .modal-wrapper .contact-modal-box { width: 100%; }
+  .contact-modal-box .form-block { max-height: 74vh; padding: 1.5em 16px; }
+  main > .form-block { width: 94%; padding: 1.5em 16px; }
+  .rm-wrapper .w-iframe { margin-left: -14px; margin-right: -14px; }
+}
+@media screen and (max-width: 374px) {
+  .contact-form-wrapper:has(.gfiframe) { margin-left: -10px; margin-right: -10px; }
+}
